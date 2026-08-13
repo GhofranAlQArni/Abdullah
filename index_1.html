@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>فرصة الفود | منصة المنافسات لقطاع المقاهي والمحامص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0f6b4f;
+    --green-2:#128a63;
+    --navy:#0e2233;
+    --ink:#12303f;
+    --bg:#f4f7f5;
+    --card:#ffffff;
+    --muted:#6b7f88;
+    --line:#e6ede9;
+    --gold:#e0a83b;
+    --shadow:0 18px 40px -22px rgba(14,34,51,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{scroll-behavior:smooth}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--green)}
+  .logo .mark{
+    width:38px;height:38px;border-radius:12px;
+    background:linear-gradient(135deg,var(--green),var(--green-2));
+    display:grid;place-items:center;color:#fff;font-size:20px;
+    box-shadow:0 8px 18px -8px rgba(15,107,79,.7);
+  }
+  .logo small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:-4px}
+  nav.menu{display:flex;gap:28px;font-weight:500;color:var(--ink)}
+  nav.menu a{position:relative;padding:4px 0;transition:.2s;color:var(--muted)}
+  nav.menu a:hover{color:var(--green)}
+  .btn{
+    font-family:inherit;font-weight:700;cursor:pointer;border:none;
+    border-radius:12px;padding:12px 22px;font-size:15px;transition:transform .15s ease, box-shadow .2s;
+  }
+  .btn-primary{background:linear-gradient(135deg,var(--green),var(--green-2));color:#fff;box-shadow:0 12px 22px -12px rgba(15,107,79,.8)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#eef4f1;color:var(--green)}
+  .nav .btn{padding:10px 18px}
+  @media(max-width:760px){nav.menu{display:none}}
+
+  /* Hero */
+  .hero{position:relative;padding:70px 0 50px;overflow:hidden}
+  .hero:before{
+    content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(600px 300px at 90% -10%,rgba(18,138,99,.15),transparent 60%),
+      radial-gradient(500px 300px at 0% 20%,rgba(224,168,59,.12),transparent 60%);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;background:#e7f2ec;color:var(--green);
+    font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;margin-bottom:18px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,107,79,.5)}70%{box-shadow:0 0 0 8px rgba(15,107,79,0)}100%{box-shadow:0 0 0 0 rgba(15,107,79,0)}}
+  .hero h1{font-size:44px;line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:-.5px}
+  .hero h1 span{color:var(--green)}
+  .hero p.lead{margin:18px 0 26px;font-size:18px;color:var(--muted);max-width:520px}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:30px;margin-top:34px;flex-wrap:wrap}
+  .stat b{display:block;font-size:26px;font-weight:800;color:var(--navy)}
+  .stat span{font-size:13px;color:var(--muted)}
+
+  .hero-card{
+    background:var(--card);border-radius:22px;box-shadow:var(--shadow);
+    padding:26px;border:1px solid var(--line);position:relative;
+  }
+  .hero-card h4{font-size:16px;margin-bottom:6px}
+  .hero-card .muted{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .mini{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  .mini .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:20px;background:#eef4f1}
+  .mini b{font-size:14px}
+  .mini span{font-size:12px;color:var(--muted)}
+  .mini .val{margin-ininline-start:auto;margin-right:auto;color:var(--green);font-weight:800;font-size:14px}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr}.hero h1{font-size:34px}}
+
+  /* Section */
+  section.block{padding:56px 0}
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 38px}
+  .sec-head .badge{margin-bottom:12px}
+  .sec-head h2{font-size:32px;color:var(--navy);font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:8px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:860px){.cards{grid-template-columns:1fr}}
+  .opp{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    box-shadow:0 10px 30px -24px rgba(14,34,51,.4);transition:transform .18s, box-shadow .2s;display:flex;flex-direction:column;
+  }
+  .opp:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .opp .top{height:120px;display:grid;place-items:center;font-size:46px;position:relative}
+  .opp .top.c1{background:linear-gradient(135deg,#123f30,#128a63)}
+  .opp .top.c2{background:linear-gradient(135deg,#5b3c14,#e0a83b)}
+  .opp .top.c3{background:linear-gradient(135deg,#0e2233,#22506b)}
+  .opp .tag{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
+  .opp .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .opp h3{font-size:17px;color:var(--navy)}
+  .opp .desc{font-size:13.5px;color:var(--muted);flex:1}
+  .opp .meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;border-top:1px dashed var(--line);padding-top:12px}
+  .opp .value{color:var(--green);font-weight:800}
+  .opp .days{color:var(--gold);font-weight:700}
+  .opp .btn{width:100%;margin-top:4px}
+
+  /* How it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:860px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+  .step .n{width:44px;height:44px;border-radius:50%;background:#eef4f1;color:var(--green);font-weight:800;display:grid;place-items:center;margin:0 auto 12px;font-size:18px}
+  .step h4{color:var(--navy);margin-bottom:6px}
+  .step p{font-size:13.5px;color:var(--muted)}
+
+  /* Register */
+  .register{background:linear-gradient(135deg,#0e2233,#0f3b2c);border-radius:24px;padding:44px;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  @media(max-width:860px){.register{grid-template-columns:1fr;padding:28px}}
+  .register h2{font-size:30px;margin-bottom:12px}
+  .register p{color:#bcd3c9;font-size:15px}
+  .register ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:10px}
+  .register li{display:flex;align-items:center;gap:10px;color:#d5e6df;font-size:14px}
+  .register li:before{content:"✓";color:#5bd6a5;font-weight:800}
+  .form-card{background:#fff;color:var(--ink);border-radius:18px;padding:26px}
+  .form-card h3{color:var(--navy);margin-bottom:4px}
+  .form-card .sub{color:var(--muted);font-size:13px;margin-bottom:18px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:700;font-size:13.5px;margin-bottom:7px;color:var(--ink)}
+  .field input{
+    width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:15px;transition:.15s;background:#fbfdfc;
+  }
+  .field input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(15,107,79,.1)}
+  .field .err{color:#d14343;font-size:12.5px;margin-top:6px;display:none}
+  .field.invalid input{border-color:#d14343;background:#fff6f6}
+  .field.invalid .err{display:block}
+  .form-card .btn{width:100%;margin-top:4px;font-size:16px}
+  .form-note{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
+
+  footer{padding:34px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
+
+  /* ===== Overlay (the reveal) ===== */
+  .overlay{
+    position:fixed;inset:0;z-index:100;display:none;
+    background:radial-gradient(900px 500px at 50% -10%,#7c1d1d,#3b0d0d 60%,#1a0505);
+    color:#fff;padding:24px;overflow-y:auto;
+  }
+  .overlay.show{display:grid;place-items:center;animation:fadeIn .35s ease}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .reveal{max-width:560px;text-align:center;animation:pop .5s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes pop{from{transform:scale(.85) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+  .reveal .warn{font-size:74px;animation:shake .6s ease}
+  @keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+  .reveal h2{font-size:32px;font-weight:800;margin:12px 0 8px;line-height:1.35}
+  .reveal .lead{font-size:16px;color:#ffd9d9;margin-bottom:8px}
+  .reveal .hello{font-size:18px;font-weight:700;margin:14px 0;color:#fff}
+  .reveal .tips{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:16px;
+    padding:18px 20px;text-align:right;margin:20px 0;font-size:14.5px;
+  }
+  .reveal .tips b{display:block;margin-bottom:10px;color:#ffdca8}
+  .reveal .tips ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .reveal .tips li{display:flex;gap:10px;color:#ffeaea}
+  .reveal .tips li:before{content:"🔸"}
+  .safe{background:rgba(91,214,165,.14);border:1px solid rgba(91,214,165,.35);color:#c8f4e3;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-bottom:18px}
+  .sarcasm{font-size:14px;color:#ffcf9e;font-style:italic;margin:6px 0 20px;opacity:.95}
+  .reveal .btn{background:#fff;color:#7c1d1d;font-size:16px;padding:14px 30px}
+  .reveal .btn:hover{transform:translateY(-2px)}
+  .shakepage{animation:pageshake .4s}
+  @keyframes pageshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <div class="mark">☕</div>
+      <div>فرصة الفود<small>منصة المنافسات لقطاع المقاهي والمحامص</small></div>
+    </div>
+    <nav class="menu">
+      <a href="#home">الرئيسية</a>
+      <a href="#opps">المنافسات</a>
+      <a href="#how">كيف تعمل</a>
+      <a href="#register">عن المنصة</a>
+    </nav>
+    <button class="btn btn-primary" onclick="document.getElementById('register').scrollIntoView()">تسجيل</button>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge"><span class="dot"></span> منصة سعودية · قطاع الأغذية والمشروبات</span>
+      <h1>منصتك لاقتناص <span>الفرص</span> في عالم القهوة والفود</h1>
+      <p class="lead">منافسات وفرص توريد وخدمات موجّهة لأصحاب المقاهي والمحامص والمنشآت الصغيرة والعاملين في قطاع الفود. قدّم عرضك… واربح العقد.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="document.getElementById('register').scrollIntoView()">سجّل الآن وابدأ المنافسة</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('opps').scrollIntoView()">تصفّح المنافسات</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>+1,240</b><span>منشأة مسجّلة</span></div>
+        <div class="stat"><b>+380</b><span>منافسة نشطة</span></div>
+        <div class="stat"><b>96%</b><span>رضا المشاركين</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h4>فرص مميزة لك اليوم</h4>
+      <div class="muted">مختارة بناءً على قطاعك</div>
+      <div class="mini"><div class="ic">🫘</div><div><b>توريد حبوب مختصة</b><span>سلسلة مقاهي</span></div><div class="val">80,000 ر.س</div></div>
+      <div class="mini"><div class="ic">🎨</div><div><b>هوية بصرية لمحمصة</b><span>تصميم وإخراج</span></div><div class="val">12,500 ر.س</div></div>
+      <div class="mini"><div class="ic">🍰</div><div><b>تشغيل ركن حلويات</b><span>موقع حيوي</span></div><div class="val">شراكة</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Opportunities -->
+<section class="block" id="opps">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge"><span class="dot"></span> منافسات مفتوحة</span>
+      <h2>فرص جاهزة تنتظر عرضك</h2>
+      <p>قدّم على المنافسة المناسبة لمنشأتك قبل انتهاء المهلة، وارفع فرصتك في الفوز بالعقد.</p>
+    </div>
+    <div class="cards">
+      <div class="opp">
+        <div class="top c1">🫘<span class="tag">توريد</span></div>
+        <div class="body">
+          <h3>توريد حبوب قهوة مختصة لسلسلة مقاهي</h3>
+          <div class="desc">مطلوب مورّد حبوب قهوة مختصة (Specialty) بجودة عالية لتغطية 6 فروع بعقد سنوي متجدد.</div>
+          <div class="meta"><span class="value">💰 80,000 ر.س</span><span class="days">⏳ باقي 5 أيام</span></div>
+          <button class="btn btn-primary" onclick="apply()">قدّم الآن</button>
+        </div>
+      </div>
+      <div class="opp">
+        <div class="top c2">🎨<span class="tag">تصميم</span></div>
+        <div class="body">
+          <h3>تصميم هوية بصرية لمحمصة ناشئة</h3>
+          <div class="desc">تصميم شعار وهوية كاملة (تغليف، منيو، سوشيال) لمحمصة جديدة تستهدف السوق المحلي.</div>
+          <div class="meta"><span class="value">💰 12,500 ر.س</span><span class="days">⏳ باقي 9 أيام</span></div>
+          <button class="btn btn-primary" onclick="apply()">قدّم الآن</button>
+        </div>
+      </div>
+      <div class="opp">
+        <div class="top c3">🍰<span class="tag">تشغيل</span></div>
+        <div class="body">
+          <h3>تشغيل ركن حلويات داخل مقهى</h3>
+          <div class="desc">فرصة شراكة لتشغيل ركن حلويات ومخبوزات في مقهى بمنطقة حيوية عالية الحركة.</div>
+          <div class="meta"><span class="value">🤝 شراكة أرباح</span><span class="days">⏳ باقي 12 يوم</span></div>
+          <button class="btn btn-primary" onclick="apply()">قدّم الآن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="block" id="how" style="background:#eef4f1">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="badge"><span class="dot"></span> بخطوات بسيطة</span>
+      <h2>كيف تعمل المنصة؟</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>سجّل منشأتك</h4><p>أنشئ حسابك في دقيقة واحدة وحدّد قطاعك ونشاطك.</p></div>
+      <div class="step"><div class="n">2</div><h4>اختر المنافسة</h4><p>تصفّح الفرص المناسبة وقدّم عرضك التنافسي.</p></div>
+      <div class="step"><div class="n">3</div><h4>اربح العقد</h4><p>يتم اختيار أفضل عرض ويُرسى العقد على الفائز.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Register -->
+<section class="block" id="register">
+  <div class="wrap">
+    <div class="register">
+      <div>
+        <h2>سجّل الآن وابدأ المنافسة</h2>
+        <p>انضم لأكثر من 1,240 منشأة في قطاع الفود واحصل على أولوية الوصول لأحدث الفرص.</p>
+        <ul>
+          <li>تنبيهات فورية بالفرص الجديدة</li>
+          <li>أولوية في المنافسات الحصرية</li>
+          <li>دعم مخصّص للمنشآت الصغيرة</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <h3>إنشاء حساب مجاني</h3>
+        <div class="sub">أدخل بياناتك لبدء المنافسة على الفرص</div>
+        <form id="regForm" novalidate>
+          <div class="field" id="f-name">
+            <label for="name">الاسم الكامل</label>
+            <input type="text" id="name" placeholder="مثال: ناصر العتيبي" autocomplete="off" />
+            <div class="err">فضلاً أدخل اسمك الكامل.</div>
+          </div>
+          <div class="field" id="f-phone">
+            <label for="phone">رقم الجوال</label>
+            <input type="tel" id="phone" placeholder="05xxxxxxxx" inputmode="numeric" maxlength="10" autocomplete="off" />
+            <div class="err">رقم الجوال يجب أن يبدأ بـ 05 ويتكوّن من 10 أرقام.</div>
+          </div>
+          <button type="submit" class="btn btn-primary">تأكيد التسجيل</button>
+          <div class="form-note">🔒 بياناتك محمية ولن تتم مشاركتها مع أي طرف ثالث</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 فرصة الفود — جميع الحقوق محفوظة · هذا نموذج توعوي للتدريب على الأمن السيبراني</div>
+</footer>
+
+<!-- ===== The Reveal Overlay ===== -->
+<div class="overlay" id="overlay">
+  <div class="reveal">
+    <div class="warn">⚠️</div>
+    <h2>انتبه! هذا الرابط ممكن يهكرك 🔓</h2>
+    <p class="lead">للأسف سجّلت بياناتك في موقع وهمي. لو كان تصيّداً حقيقياً، كان جوالك واسمك صاروا بيد مجهول الآن.</p>
+    <div class="hello" id="helloUser">يا صديقي، خلك حذر من الروابط الوهمية دايماً.</div>
+
+    <div class="safe">✅ اطمئن: لم يتم حفظ أو إرسال أي بيان فعلياً. هذا تمرين توعوي فقط، وبياناتك بقيت في متصفحك ولم تغادره.</div>
+
+    <div class="tips">
+      <b>خلك حذر — قبل ما تعطي بياناتك لأي رابط:</b>
+      <ul>
+        <li>تأكّد من عنوان الرابط (URL) وأنه رسمي وموثوق.</li>
+        <li>لا تعطِ اسمك أو جوالك أو بياناتك البنكية لأي جهة غير موثوقة.</li>
+        <li>انتبه للعروض المبالغ فيها والأرباح "السهلة" — غالباً فخّ.</li>
+        <li>لو الرابط وصلك من مصدر مجهول… لا تفتحه أصلاً.</li>
+      </ul>
+    </div>
+
+    <div class="sarcasm">ولا يهمّك… ومانقصدك يا ناصر 😅</div>
+
+    <button class="btn" onclick="closeOverlay()">فهمت، رجّعني</button>
+  </div>
+</div>
+
+<script>
+  const form   = document.getElementById('regForm');
+  const nameEl  = document.getElementById('name');
+  const phoneEl = document.getElementById('phone');
+  const fName  = document.getElementById('f-name');
+  const fPhone = document.getElementById('f-phone');
+  const overlay = document.getElementById('overlay');
+
+  // منع أي شيء غير الأرقام في الجوال
+  phoneEl.addEventListener('input', () => {
+    phoneEl.value = phoneEl.value.replace(/[^0-9]/g,'').slice(0,10);
+  });
+
+  function apply(){
+    document.getElementById('register').scrollIntoView({behavior:'smooth'});
+    setTimeout(()=>nameEl.focus(), 500);
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+
+    const nameVal  = nameEl.value.trim();
+    const phoneVal = phoneEl.value.trim();
+
+    if(nameVal.length < 3){ fName.classList.add('invalid'); ok = false; }
+    else fName.classList.remove('invalid');
+
+    if(!/^05[0-9]{8}$/.test(phoneVal)){ fPhone.classList.add('invalid'); ok = false; }
+    else fPhone.classList.remove('invalid');
+
+    if(!ok) return;
+
+    // نداء المستخدم باسمه — يُستخدم في الذاكرة فقط ولا يُخزَّن أو يُرسَل
+    const firstName = nameVal.split(' ')[0];
+    document.getElementById('helloUser').textContent =
+      'يا ' + firstName + '، خلك حذر من الروابط الوهمية دايماً.';
+
+    // مسح البيانات فوراً من الحقول (لا تخزين ولا إرسال)
+    form.reset();
+
+    // تأثير الاهتزاز ثم كشف الحقيقة
+    document.body.classList.add('shakepage');
+    setTimeout(() => {
+      document.body.classList.remove('shakepage');
+      overlay.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }, 380);
+  });
+
+  function closeOverlay(){
+    overlay.classList.remove('show');
+    document.body.style.overflow = '';
+    document.getElementById('home').scrollIntoView({behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
